@@ -1,8 +1,8 @@
 {
-  "database": "gita_duolingo",
+  "database": "gita_duolingo_prisma",
   "chapter_count": 18,
   "verse_count": 701,
-  "question_count": 9119,
+  "question_count": 774,
   "vocabulary_count": 12637,
   "lesson_path_count": 2804,
   "chapters": [
@@ -12,8 +12,8 @@
       "name_meaning": "Arjuna's Dilemma",
       "verses_count": 47,
       "actual_verses": 47,
-      "questions": 609,
-      "questions_per_verse": 12.96
+      "questions": 48,
+      "questions_per_verse": 1.02
     },
     {
       "chapter_number": 2,
@@ -21,8 +21,8 @@
       "name_meaning": "Transcendental Knowledge",
       "verses_count": 72,
       "actual_verses": 72,
-      "questions": 938,
-      "questions_per_verse": 13.03
+      "questions": 84,
+      "questions_per_verse": 1.17
     },
     {
       "chapter_number": 3,
@@ -30,8 +30,8 @@
       "name_meaning": "Path of Selfless Service",
       "verses_count": 43,
       "actual_verses": 43,
-      "questions": 559,
-      "questions_per_verse": 13.0
+      "questions": 54,
+      "questions_per_verse": 1.26
     },
     {
       "chapter_number": 4,
@@ -39,8 +39,8 @@
       "name_meaning": "Path of Knowledge and the Disciplines of Action",
       "verses_count": 42,
       "actual_verses": 42,
-      "questions": 546,
-      "questions_per_verse": 13.0
+      "questions": 42,
+      "questions_per_verse": 1.0
     },
     {
       "chapter_number": 5,
@@ -48,8 +48,8 @@
       "name_meaning": "Path of Renunciation",
       "verses_count": 29,
       "actual_verses": 29,
-      "questions": 374,
-      "questions_per_verse": 12.9
+      "questions": 30,
+      "questions_per_verse": 1.03
     },
     {
       "chapter_number": 6,
@@ -57,8 +57,8 @@
       "name_meaning": "Path of Meditation",
       "verses_count": 47,
       "actual_verses": 47,
-      "questions": 606,
-      "questions_per_verse": 12.89
+      "questions": 54,
+      "questions_per_verse": 1.15
     },
     {
       "chapter_number": 7,
@@ -66,8 +66,8 @@
       "name_meaning": "Self-Knowledge and Enlightenment",
       "verses_count": 30,
       "actual_verses": 30,
-      "questions": 390,
-      "questions_per_verse": 13.0
+      "questions": 30,
+      "questions_per_verse": 1.0
     },
     {
       "chapter_number": 8,
@@ -75,8 +75,8 @@
       "name_meaning": "Path of the Eternal God",
       "verses_count": 28,
       "actual_verses": 28,
-      "questions": 360,
-      "questions_per_verse": 12.86
+      "questions": 30,
+      "questions_per_verse": 1.07
     },
     {
       "chapter_number": 9,
@@ -84,8 +84,8 @@
       "name_meaning": "Yoga through the King of Sciences",
       "verses_count": 34,
       "actual_verses": 34,
-      "questions": 444,
-      "questions_per_verse": 13.06
+      "questions": 42,
+      "questions_per_verse": 1.24
     },
     {
       "chapter_number": 10,
@@ -93,8 +93,8 @@
       "name_meaning": "Yoga through Appreciating the Infinite Opulences of God",
       "verses_count": 42,
       "actual_verses": 42,
-      "questions": 546,
-      "questions_per_verse": 13.0
+      "questions": 48,
+      "questions_per_verse": 1.14
     },
     {
       "chapter_number": 11,
@@ -102,8 +102,8 @@
       "name_meaning": "Yoga through Beholding the Cosmic Form of God",
       "verses_count": 55,
       "actual_verses": 55,
-      "questions": 738,
-      "questions_per_verse": 13.42
+      "questions": 60,
+      "questions_per_verse": 1.09
     },
     {
       "chapter_number": 12,
@@ -111,8 +111,8 @@
       "name_meaning": "The Yoga of Devotion",
       "verses_count": 20,
       "actual_verses": 20,
-      "questions": 253,
-      "questions_per_verse": 12.65
+      "questions": 24,
+      "questions_per_verse": 1.2
     },
     {
       "chapter_number": 13,
@@ -120,8 +120,8 @@
       "name_meaning": "Yoga through Distinguishing the Field and the Knower of the Field",
       "verses_count": 35,
       "actual_verses": 35,
-      "questions": 454,
-      "questions_per_verse": 12.97
+      "questions": 36,
+      "questions_per_verse": 1.03
     },
     {
       "chapter_number": 14,
@@ -129,8 +129,8 @@
       "name_meaning": "Yoga through Understanding the Three Modes of Material Nature",
       "verses_count": 27,
       "actual_verses": 27,
-      "questions": 351,
-      "questions_per_verse": 13.0
+      "questions": 30,
+      "questions_per_verse": 1.11
     },
     {
       "chapter_number": 15,
@@ -138,8 +138,8 @@
       "name_meaning": "The Yoga of the Supreme Divine Personality",
       "verses_count": 20,
       "actual_verses": 20,
-      "questions": 264,
-      "questions_per_verse": 13.2
+      "questions": 24,
+      "questions_per_verse": 1.2
     },
     {
       "chapter_number": 16,
@@ -147,8 +147,8 @@
       "name_meaning": "Yoga through Discerning the Divine and Demoniac Natures",
       "verses_count": 24,
       "actual_verses": 24,
-      "questions": 312,
-      "questions_per_verse": 13.0
+      "questions": 24,
+      "questions_per_verse": 1.0
     },
     {
       "chapter_number": 17,
@@ -156,8 +156,8 @@
       "name_meaning": "Yoga through Discerning the Three Divisions of Faith",
       "verses_count": 28,
       "actual_verses": 28,
-      "questions": 362,
-      "questions_per_verse": 12.93
+      "questions": 30,
+      "questions_per_verse": 1.07
     },
     {
       "chapter_number": 18,
@@ -165,843 +165,123 @@
       "name_meaning": "Yoga through the Perfection of Renunciation and Surrender",
       "verses_count": 78,
       "actual_verses": 78,
-      "questions": 1013,
-      "questions_per_verse": 12.99
+      "questions": 84,
+      "questions_per_verse": 1.08
     }
   ],
   "question_types": [
     {
-      "question_type": "philosophical_insight",
-      "count": 1402
-    },
-    {
-      "question_type": "true_false",
-      "count": 1402
-    },
-    {
-      "question_type": "mcq_vocab",
-      "count": 1397
-    },
-    {
-      "question_type": "fill_blank",
-      "count": 777
-    },
-    {
       "question_type": "life_scenario",
-      "count": 701
-    },
-    {
-      "question_type": "speaker_context",
-      "count": 701
-    },
-    {
-      "question_type": "translation_mcq",
-      "count": 701
-    },
-    {
-      "question_type": "mcq_reverse_vocab",
-      "count": 696
-    },
-    {
-      "question_type": "match_pairs",
-      "count": 695
-    },
-    {
-      "question_type": "word_order",
-      "count": 647
+      "count": 774
     }
   ],
   "lesson_levels": [
     {
-      "lesson_level": 1,
-      "count": 2788
-    },
-    {
-      "lesson_level": 2,
-      "count": 1424
-    },
-    {
-      "lesson_level": 3,
-      "count": 2103
-    },
-    {
       "lesson_level": 4,
-      "count": 2804
+      "count": 774
     }
   ],
   "questions_per_verse_distribution": [
     {
-      "questions_per_verse": 10,
-      "verse_count": 5
+      "questions_per_verse": 1,
+      "verse_count": 427
     },
     {
-      "questions_per_verse": 12,
-      "verse_count": 19
+      "questions_per_verse": 2,
+      "verse_count": 180
     },
     {
-      "questions_per_verse": 13,
-      "verse_count": 637
+      "questions_per_verse": 3,
+      "verse_count": 84
     },
     {
-      "questions_per_verse": 14,
-      "verse_count": 40
+      "questions_per_verse": 4,
+      "verse_count": 2
+    },
+    {
+      "questions_per_verse": 5,
+      "verse_count": 2
+    },
+    {
+      "questions_per_verse": 6,
+      "verse_count": 6
     }
   ],
   "chapter_question_types": [
     {
       "chapter_number": 1,
-      "question_type": "fill_blank",
-      "count": 47
-    },
-    {
-      "chapter_number": 1,
       "question_type": "life_scenario",
-      "count": 47
-    },
-    {
-      "chapter_number": 1,
-      "question_type": "match_pairs",
-      "count": 47
-    },
-    {
-      "chapter_number": 1,
-      "question_type": "mcq_reverse_vocab",
-      "count": 47
-    },
-    {
-      "chapter_number": 1,
-      "question_type": "mcq_vocab",
-      "count": 94
-    },
-    {
-      "chapter_number": 1,
-      "question_type": "philosophical_insight",
-      "count": 94
-    },
-    {
-      "chapter_number": 1,
-      "question_type": "speaker_context",
-      "count": 47
-    },
-    {
-      "chapter_number": 1,
-      "question_type": "translation_mcq",
-      "count": 47
-    },
-    {
-      "chapter_number": 1,
-      "question_type": "true_false",
-      "count": 94
-    },
-    {
-      "chapter_number": 1,
-      "question_type": "word_order",
-      "count": 45
-    },
-    {
-      "chapter_number": 2,
-      "question_type": "fill_blank",
-      "count": 81
+      "count": 48
     },
     {
       "chapter_number": 2,
       "question_type": "life_scenario",
-      "count": 72
-    },
-    {
-      "chapter_number": 2,
-      "question_type": "match_pairs",
-      "count": 72
-    },
-    {
-      "chapter_number": 2,
-      "question_type": "mcq_reverse_vocab",
-      "count": 72
-    },
-    {
-      "chapter_number": 2,
-      "question_type": "mcq_vocab",
-      "count": 144
-    },
-    {
-      "chapter_number": 2,
-      "question_type": "philosophical_insight",
-      "count": 144
-    },
-    {
-      "chapter_number": 2,
-      "question_type": "speaker_context",
-      "count": 72
-    },
-    {
-      "chapter_number": 2,
-      "question_type": "translation_mcq",
-      "count": 72
-    },
-    {
-      "chapter_number": 2,
-      "question_type": "true_false",
-      "count": 144
-    },
-    {
-      "chapter_number": 2,
-      "question_type": "word_order",
-      "count": 65
-    },
-    {
-      "chapter_number": 3,
-      "question_type": "fill_blank",
-      "count": 45
-    },
-    {
-      "chapter_number": 3,
-      "question_type": "life_scenario",
-      "count": 43
-    },
-    {
-      "chapter_number": 3,
-      "question_type": "match_pairs",
-      "count": 43
-    },
-    {
-      "chapter_number": 3,
-      "question_type": "mcq_reverse_vocab",
-      "count": 43
-    },
-    {
-      "chapter_number": 3,
-      "question_type": "mcq_vocab",
-      "count": 86
-    },
-    {
-      "chapter_number": 3,
-      "question_type": "philosophical_insight",
-      "count": 86
-    },
-    {
-      "chapter_number": 3,
-      "question_type": "speaker_context",
-      "count": 43
-    },
-    {
-      "chapter_number": 3,
-      "question_type": "translation_mcq",
-      "count": 43
-    },
-    {
-      "chapter_number": 3,
-      "question_type": "true_false",
-      "count": 86
-    },
-    {
-      "chapter_number": 3,
-      "question_type": "word_order",
-      "count": 41
-    },
-    {
-      "chapter_number": 4,
-      "question_type": "fill_blank",
-      "count": 44
-    },
-    {
-      "chapter_number": 4,
-      "question_type": "life_scenario",
-      "count": 42
-    },
-    {
-      "chapter_number": 4,
-      "question_type": "match_pairs",
-      "count": 42
-    },
-    {
-      "chapter_number": 4,
-      "question_type": "mcq_reverse_vocab",
-      "count": 42
-    },
-    {
-      "chapter_number": 4,
-      "question_type": "mcq_vocab",
       "count": 84
     },
     {
-      "chapter_number": 4,
-      "question_type": "philosophical_insight",
-      "count": 84
-    },
-    {
-      "chapter_number": 4,
-      "question_type": "speaker_context",
-      "count": 42
-    },
-    {
-      "chapter_number": 4,
-      "question_type": "translation_mcq",
-      "count": 42
-    },
-    {
-      "chapter_number": 4,
-      "question_type": "true_false",
-      "count": 84
-    },
-    {
-      "chapter_number": 4,
-      "question_type": "word_order",
-      "count": 40
-    },
-    {
-      "chapter_number": 5,
-      "question_type": "fill_blank",
-      "count": 30
-    },
-    {
-      "chapter_number": 5,
+      "chapter_number": 3,
       "question_type": "life_scenario",
-      "count": 29
-    },
-    {
-      "chapter_number": 5,
-      "question_type": "match_pairs",
-      "count": 29
-    },
-    {
-      "chapter_number": 5,
-      "question_type": "mcq_reverse_vocab",
-      "count": 29
-    },
-    {
-      "chapter_number": 5,
-      "question_type": "mcq_vocab",
-      "count": 58
-    },
-    {
-      "chapter_number": 5,
-      "question_type": "philosophical_insight",
-      "count": 58
-    },
-    {
-      "chapter_number": 5,
-      "question_type": "speaker_context",
-      "count": 29
-    },
-    {
-      "chapter_number": 5,
-      "question_type": "translation_mcq",
-      "count": 29
-    },
-    {
-      "chapter_number": 5,
-      "question_type": "true_false",
-      "count": 58
-    },
-    {
-      "chapter_number": 5,
-      "question_type": "word_order",
-      "count": 25
-    },
-    {
-      "chapter_number": 6,
-      "question_type": "fill_blank",
-      "count": 50
-    },
-    {
-      "chapter_number": 6,
-      "question_type": "life_scenario",
-      "count": 47
-    },
-    {
-      "chapter_number": 6,
-      "question_type": "match_pairs",
-      "count": 45
-    },
-    {
-      "chapter_number": 6,
-      "question_type": "mcq_reverse_vocab",
-      "count": 46
-    },
-    {
-      "chapter_number": 6,
-      "question_type": "mcq_vocab",
-      "count": 93
-    },
-    {
-      "chapter_number": 6,
-      "question_type": "philosophical_insight",
-      "count": 94
-    },
-    {
-      "chapter_number": 6,
-      "question_type": "speaker_context",
-      "count": 47
-    },
-    {
-      "chapter_number": 6,
-      "question_type": "translation_mcq",
-      "count": 47
-    },
-    {
-      "chapter_number": 6,
-      "question_type": "true_false",
-      "count": 94
-    },
-    {
-      "chapter_number": 6,
-      "question_type": "word_order",
-      "count": 43
-    },
-    {
-      "chapter_number": 7,
-      "question_type": "fill_blank",
-      "count": 31
-    },
-    {
-      "chapter_number": 7,
-      "question_type": "life_scenario",
-      "count": 30
-    },
-    {
-      "chapter_number": 7,
-      "question_type": "match_pairs",
-      "count": 30
-    },
-    {
-      "chapter_number": 7,
-      "question_type": "mcq_reverse_vocab",
-      "count": 30
-    },
-    {
-      "chapter_number": 7,
-      "question_type": "mcq_vocab",
-      "count": 60
-    },
-    {
-      "chapter_number": 7,
-      "question_type": "philosophical_insight",
-      "count": 60
-    },
-    {
-      "chapter_number": 7,
-      "question_type": "speaker_context",
-      "count": 30
-    },
-    {
-      "chapter_number": 7,
-      "question_type": "translation_mcq",
-      "count": 30
-    },
-    {
-      "chapter_number": 7,
-      "question_type": "true_false",
-      "count": 60
-    },
-    {
-      "chapter_number": 7,
-      "question_type": "word_order",
-      "count": 29
-    },
-    {
-      "chapter_number": 8,
-      "question_type": "fill_blank",
-      "count": 33
-    },
-    {
-      "chapter_number": 8,
-      "question_type": "life_scenario",
-      "count": 28
-    },
-    {
-      "chapter_number": 8,
-      "question_type": "match_pairs",
-      "count": 26
-    },
-    {
-      "chapter_number": 8,
-      "question_type": "mcq_reverse_vocab",
-      "count": 26
-    },
-    {
-      "chapter_number": 8,
-      "question_type": "mcq_vocab",
       "count": 54
     },
     {
-      "chapter_number": 8,
-      "question_type": "philosophical_insight",
-      "count": 56
-    },
-    {
-      "chapter_number": 8,
-      "question_type": "speaker_context",
-      "count": 28
-    },
-    {
-      "chapter_number": 8,
-      "question_type": "translation_mcq",
-      "count": 28
-    },
-    {
-      "chapter_number": 8,
-      "question_type": "true_false",
-      "count": 56
-    },
-    {
-      "chapter_number": 8,
-      "question_type": "word_order",
-      "count": 25
-    },
-    {
-      "chapter_number": 9,
-      "question_type": "fill_blank",
-      "count": 37
-    },
-    {
-      "chapter_number": 9,
+      "chapter_number": 4,
       "question_type": "life_scenario",
-      "count": 34
+      "count": 42
+    },
+    {
+      "chapter_number": 5,
+      "question_type": "life_scenario",
+      "count": 30
+    },
+    {
+      "chapter_number": 6,
+      "question_type": "life_scenario",
+      "count": 54
+    },
+    {
+      "chapter_number": 7,
+      "question_type": "life_scenario",
+      "count": 30
+    },
+    {
+      "chapter_number": 8,
+      "question_type": "life_scenario",
+      "count": 30
     },
     {
       "chapter_number": 9,
-      "question_type": "match_pairs",
-      "count": 34
-    },
-    {
-      "chapter_number": 9,
-      "question_type": "mcq_reverse_vocab",
-      "count": 34
-    },
-    {
-      "chapter_number": 9,
-      "question_type": "mcq_vocab",
-      "count": 68
-    },
-    {
-      "chapter_number": 9,
-      "question_type": "philosophical_insight",
-      "count": 68
-    },
-    {
-      "chapter_number": 9,
-      "question_type": "speaker_context",
-      "count": 34
-    },
-    {
-      "chapter_number": 9,
-      "question_type": "translation_mcq",
-      "count": 34
-    },
-    {
-      "chapter_number": 9,
-      "question_type": "true_false",
-      "count": 68
-    },
-    {
-      "chapter_number": 9,
-      "question_type": "word_order",
-      "count": 33
-    },
-    {
-      "chapter_number": 10,
-      "question_type": "fill_blank",
-      "count": 44
-    },
-    {
-      "chapter_number": 10,
       "question_type": "life_scenario",
       "count": 42
     },
     {
       "chapter_number": 10,
-      "question_type": "match_pairs",
-      "count": 42
-    },
-    {
-      "chapter_number": 10,
-      "question_type": "mcq_reverse_vocab",
-      "count": 42
-    },
-    {
-      "chapter_number": 10,
-      "question_type": "mcq_vocab",
-      "count": 84
-    },
-    {
-      "chapter_number": 10,
-      "question_type": "philosophical_insight",
-      "count": 84
-    },
-    {
-      "chapter_number": 10,
-      "question_type": "speaker_context",
-      "count": 42
-    },
-    {
-      "chapter_number": 10,
-      "question_type": "translation_mcq",
-      "count": 42
-    },
-    {
-      "chapter_number": 10,
-      "question_type": "true_false",
-      "count": 84
-    },
-    {
-      "chapter_number": 10,
-      "question_type": "word_order",
-      "count": 40
-    },
-    {
-      "chapter_number": 11,
-      "question_type": "fill_blank",
-      "count": 90
+      "question_type": "life_scenario",
+      "count": 48
     },
     {
       "chapter_number": 11,
       "question_type": "life_scenario",
-      "count": 55
-    },
-    {
-      "chapter_number": 11,
-      "question_type": "match_pairs",
-      "count": 55
-    },
-    {
-      "chapter_number": 11,
-      "question_type": "mcq_reverse_vocab",
-      "count": 55
-    },
-    {
-      "chapter_number": 11,
-      "question_type": "mcq_vocab",
-      "count": 110
-    },
-    {
-      "chapter_number": 11,
-      "question_type": "philosophical_insight",
-      "count": 110
-    },
-    {
-      "chapter_number": 11,
-      "question_type": "speaker_context",
-      "count": 55
-    },
-    {
-      "chapter_number": 11,
-      "question_type": "translation_mcq",
-      "count": 55
-    },
-    {
-      "chapter_number": 11,
-      "question_type": "true_false",
-      "count": 110
-    },
-    {
-      "chapter_number": 11,
-      "question_type": "word_order",
-      "count": 43
-    },
-    {
-      "chapter_number": 12,
-      "question_type": "fill_blank",
-      "count": 21
+      "count": 60
     },
     {
       "chapter_number": 12,
       "question_type": "life_scenario",
-      "count": 20
-    },
-    {
-      "chapter_number": 12,
-      "question_type": "match_pairs",
-      "count": 18
-    },
-    {
-      "chapter_number": 12,
-      "question_type": "mcq_reverse_vocab",
-      "count": 18
-    },
-    {
-      "chapter_number": 12,
-      "question_type": "mcq_vocab",
-      "count": 38
-    },
-    {
-      "chapter_number": 12,
-      "question_type": "philosophical_insight",
-      "count": 40
-    },
-    {
-      "chapter_number": 12,
-      "question_type": "speaker_context",
-      "count": 20
-    },
-    {
-      "chapter_number": 12,
-      "question_type": "translation_mcq",
-      "count": 20
-    },
-    {
-      "chapter_number": 12,
-      "question_type": "true_false",
-      "count": 40
-    },
-    {
-      "chapter_number": 12,
-      "question_type": "word_order",
-      "count": 18
+      "count": 24
     },
     {
       "chapter_number": 13,
-      "question_type": "fill_blank",
+      "question_type": "life_scenario",
       "count": 36
     },
     {
-      "chapter_number": 13,
-      "question_type": "life_scenario",
-      "count": 35
-    },
-    {
-      "chapter_number": 13,
-      "question_type": "match_pairs",
-      "count": 35
-    },
-    {
-      "chapter_number": 13,
-      "question_type": "mcq_reverse_vocab",
-      "count": 35
-    },
-    {
-      "chapter_number": 13,
-      "question_type": "mcq_vocab",
-      "count": 70
-    },
-    {
-      "chapter_number": 13,
-      "question_type": "philosophical_insight",
-      "count": 70
-    },
-    {
-      "chapter_number": 13,
-      "question_type": "speaker_context",
-      "count": 35
-    },
-    {
-      "chapter_number": 13,
-      "question_type": "translation_mcq",
-      "count": 35
-    },
-    {
-      "chapter_number": 13,
-      "question_type": "true_false",
-      "count": 70
-    },
-    {
-      "chapter_number": 13,
-      "question_type": "word_order",
-      "count": 33
-    },
-    {
-      "chapter_number": 14,
-      "question_type": "fill_blank",
-      "count": 29
-    },
-    {
       "chapter_number": 14,
       "question_type": "life_scenario",
-      "count": 27
-    },
-    {
-      "chapter_number": 14,
-      "question_type": "match_pairs",
-      "count": 27
-    },
-    {
-      "chapter_number": 14,
-      "question_type": "mcq_reverse_vocab",
-      "count": 27
-    },
-    {
-      "chapter_number": 14,
-      "question_type": "mcq_vocab",
-      "count": 54
-    },
-    {
-      "chapter_number": 14,
-      "question_type": "philosophical_insight",
-      "count": 54
-    },
-    {
-      "chapter_number": 14,
-      "question_type": "speaker_context",
-      "count": 27
-    },
-    {
-      "chapter_number": 14,
-      "question_type": "translation_mcq",
-      "count": 27
-    },
-    {
-      "chapter_number": 14,
-      "question_type": "true_false",
-      "count": 54
-    },
-    {
-      "chapter_number": 14,
-      "question_type": "word_order",
-      "count": 25
-    },
-    {
-      "chapter_number": 15,
-      "question_type": "fill_blank",
-      "count": 26
+      "count": 30
     },
     {
       "chapter_number": 15,
       "question_type": "life_scenario",
-      "count": 20
-    },
-    {
-      "chapter_number": 15,
-      "question_type": "match_pairs",
-      "count": 20
-    },
-    {
-      "chapter_number": 15,
-      "question_type": "mcq_reverse_vocab",
-      "count": 20
-    },
-    {
-      "chapter_number": 15,
-      "question_type": "mcq_vocab",
-      "count": 40
-    },
-    {
-      "chapter_number": 15,
-      "question_type": "philosophical_insight",
-      "count": 40
-    },
-    {
-      "chapter_number": 15,
-      "question_type": "speaker_context",
-      "count": 20
-    },
-    {
-      "chapter_number": 15,
-      "question_type": "translation_mcq",
-      "count": 20
-    },
-    {
-      "chapter_number": 15,
-      "question_type": "true_false",
-      "count": 40
-    },
-    {
-      "chapter_number": 15,
-      "question_type": "word_order",
-      "count": 18
-    },
-    {
-      "chapter_number": 16,
-      "question_type": "fill_blank",
-      "count": 25
+      "count": 24
     },
     {
       "chapter_number": 16,
@@ -1009,144 +289,14 @@
       "count": 24
     },
     {
-      "chapter_number": 16,
-      "question_type": "match_pairs",
-      "count": 24
-    },
-    {
-      "chapter_number": 16,
-      "question_type": "mcq_reverse_vocab",
-      "count": 24
-    },
-    {
-      "chapter_number": 16,
-      "question_type": "mcq_vocab",
-      "count": 48
-    },
-    {
-      "chapter_number": 16,
-      "question_type": "philosophical_insight",
-      "count": 48
-    },
-    {
-      "chapter_number": 16,
-      "question_type": "speaker_context",
-      "count": 24
-    },
-    {
-      "chapter_number": 16,
-      "question_type": "translation_mcq",
-      "count": 24
-    },
-    {
-      "chapter_number": 16,
-      "question_type": "true_false",
-      "count": 48
-    },
-    {
-      "chapter_number": 16,
-      "question_type": "word_order",
-      "count": 23
-    },
-    {
-      "chapter_number": 17,
-      "question_type": "fill_blank",
-      "count": 29
-    },
-    {
       "chapter_number": 17,
       "question_type": "life_scenario",
-      "count": 28
-    },
-    {
-      "chapter_number": 17,
-      "question_type": "match_pairs",
-      "count": 28
-    },
-    {
-      "chapter_number": 17,
-      "question_type": "mcq_reverse_vocab",
-      "count": 28
-    },
-    {
-      "chapter_number": 17,
-      "question_type": "mcq_vocab",
-      "count": 56
-    },
-    {
-      "chapter_number": 17,
-      "question_type": "philosophical_insight",
-      "count": 56
-    },
-    {
-      "chapter_number": 17,
-      "question_type": "speaker_context",
-      "count": 28
-    },
-    {
-      "chapter_number": 17,
-      "question_type": "translation_mcq",
-      "count": 28
-    },
-    {
-      "chapter_number": 17,
-      "question_type": "true_false",
-      "count": 56
-    },
-    {
-      "chapter_number": 17,
-      "question_type": "word_order",
-      "count": 25
-    },
-    {
-      "chapter_number": 18,
-      "question_type": "fill_blank",
-      "count": 79
+      "count": 30
     },
     {
       "chapter_number": 18,
       "question_type": "life_scenario",
-      "count": 78
-    },
-    {
-      "chapter_number": 18,
-      "question_type": "match_pairs",
-      "count": 78
-    },
-    {
-      "chapter_number": 18,
-      "question_type": "mcq_reverse_vocab",
-      "count": 78
-    },
-    {
-      "chapter_number": 18,
-      "question_type": "mcq_vocab",
-      "count": 156
-    },
-    {
-      "chapter_number": 18,
-      "question_type": "philosophical_insight",
-      "count": 156
-    },
-    {
-      "chapter_number": 18,
-      "question_type": "speaker_context",
-      "count": 78
-    },
-    {
-      "chapter_number": 18,
-      "question_type": "translation_mcq",
-      "count": 78
-    },
-    {
-      "chapter_number": 18,
-      "question_type": "true_false",
-      "count": 156
-    },
-    {
-      "chapter_number": 18,
-      "question_type": "word_order",
-      "count": 76
+      "count": 84
     }
   ],
   "translation_sources": [
@@ -1168,7 +318,7 @@
       "id": "arjunas-grief",
       "order": 1,
       "title": "Arjuna's Grief",
-      "question_count": 3,
+      "question_count": 48,
       "chapter_numbers": [
         1
       ],
@@ -1183,7 +333,7 @@
       "id": "eternal-soul",
       "order": 2,
       "title": "The Eternal Soul",
-      "question_count": 3,
+      "question_count": 24,
       "chapter_numbers": [
         2
       ],
@@ -1198,7 +348,7 @@
       "id": "action-without-attachment",
       "order": 3,
       "title": "Act Without Attachment",
-      "question_count": 3,
+      "question_count": 18,
       "chapter_numbers": [
         2,
         3
@@ -1218,7 +368,7 @@
       "id": "steady-wisdom",
       "order": 4,
       "title": "The Steady Mind",
-      "question_count": 3,
+      "question_count": 24,
       "chapter_numbers": [
         2
       ],
@@ -1233,7 +383,7 @@
       "id": "duty-and-selfless-service",
       "order": 5,
       "title": "Duty and Selfless Service",
-      "question_count": 3,
+      "question_count": 42,
       "chapter_numbers": [
         3
       ],
@@ -1248,7 +398,7 @@
       "id": "knowledge-and-renewal",
       "order": 6,
       "title": "Knowledge and Renewal",
-      "question_count": 3,
+      "question_count": 42,
       "chapter_numbers": [
         4
       ],
@@ -1263,7 +413,7 @@
       "id": "training-the-mind",
       "order": 7,
       "title": "Training the Mind",
-      "question_count": 3,
+      "question_count": 36,
       "chapter_numbers": [
         6
       ],
@@ -1278,7 +428,7 @@
       "id": "devotion-in-daily-life",
       "order": 8,
       "title": "Devotion in Daily Life",
-      "question_count": 3,
+      "question_count": 42,
       "chapter_numbers": [
         9,
         12
@@ -1298,7 +448,7 @@
       "id": "seeing-the-divine",
       "order": 9,
       "title": "Seeing the Divine",
-      "question_count": 3,
+      "question_count": 96,
       "chapter_numbers": [
         10,
         11
@@ -1318,7 +468,7 @@
       "id": "choice-and-surrender",
       "order": 10,
       "title": "Choice and Surrender",
-      "question_count": 3,
+      "question_count": 18,
       "chapter_numbers": [
         18
       ],
@@ -1331,86 +481,64 @@
     }
   ],
   "mongo_collections": {
+    "scriptures": 1,
+    "scripture_translations": 1,
     "chapters": 18,
+    "chapter_translations": 54,
+    "modules": 28,
+    "module_translations": 28,
+    "lessons": 129,
+    "lesson_translations": 129,
+    "lesson_content_blocks": 268,
     "verses": 701,
-    "vocabulary": 12637,
-    "questions": 9119,
-    "lessons": 2804,
-    "curriculum": 1,
-    "sections": 10,
-    "curriculum_questions": 30
+    "verse_words": 12637,
+    "quizzes": 129,
+    "quiz_questions": 774,
+    "quiz_options": 3096
   },
   "question_option_shapes": [
     {
-      "question_type": "fill_blank",
-      "option_count": 4,
-      "question_count": 777
-    },
-    {
       "question_type": "life_scenario",
       "option_count": 4,
-      "question_count": 701
-    },
-    {
-      "question_type": "match_pairs",
-      "option_count": "object",
-      "question_count": 695
-    },
-    {
-      "question_type": "mcq_reverse_vocab",
-      "option_count": 4,
-      "question_count": 696
-    },
-    {
-      "question_type": "mcq_vocab",
-      "option_count": 4,
-      "question_count": 1397
-    },
-    {
-      "question_type": "philosophical_insight",
-      "option_count": 4,
-      "question_count": 1402
-    },
-    {
-      "question_type": "speaker_context",
-      "option_count": 4,
-      "question_count": 701
-    },
-    {
-      "question_type": "translation_mcq",
-      "option_count": 4,
-      "question_count": 701
-    },
-    {
-      "question_type": "true_false",
-      "option_count": 2,
-      "question_count": 701
-    },
-    {
-      "question_type": "true_false",
-      "option_count": 4,
-      "question_count": 701
-    },
-    {
-      "question_type": "word_order",
-      "option_count": 3,
-      "question_count": 56
-    },
-    {
-      "question_type": "word_order",
-      "option_count": 4,
-      "question_count": 155
-    },
-    {
-      "question_type": "word_order",
-      "option_count": 5,
-      "question_count": 436
+      "question_count": 774
     }
   ],
   "structural_notes": [
-    "Most verses have 13 questions; counts vary with available vocabulary and shloka structure.",
-    "Question types named true_false include both 701 two-option checks and 701 four-option takeaway questions; consumers should distinguish them by lesson_level and option_count.",
-    "word_order questions use 3 to 5 tokens depending on verse text.",
-    "BG13.1 is present, so this source corpus totals 701 entries."
-  ]
+    "Questions are unique per lesson. A question may reference multiple verses.",
+    "Per-verse distribution counts every passage link. Chapter averages use unique questions.",
+    "The legacy SQLite lesson_path_count refers to its four stages per verse."
+  ],
+  "active_question_bank": "situations_v1",
+  "lesson_count": 129,
+  "questions_per_lesson": 6,
+  "skills": {
+    "Interpret": 258,
+    "Choose a response": 130,
+    "Spot a misreading": 5,
+    "Transfer": 129,
+    "Apply the passage": 126,
+    "Interpret a public reference": 126
+  },
+  "reference_types": {
+    "Everyday • hypothetical": 10,
+    "Pop culture • fiction": 2,
+    "History • spaceflight": 2,
+    "Science news • India": 2,
+    "Geopolitics • reported event": 2,
+    "Everyday hypothetical": 630,
+    "Sport": 23,
+    "History": 12,
+    "Film": 37,
+    "Environmental history": 4,
+    "Indian history": 8,
+    "Science news": 21,
+    "Geopolitics": 14,
+    "Indian spaceflight": 7
+  },
+  "correct_positions": {
+    "B": 193,
+    "D": 194,
+    "C": 193,
+    "A": 194
+  }
 }

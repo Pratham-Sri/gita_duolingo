@@ -19,9 +19,9 @@ from gitalingo.transliteration import normalize_sanskrit_word
 DB_PATH = ROOT / "database" / "gita_duolingo.db"
 OUT_PATH = ROOT / "exports" / "prisma_seed_content.json"
 PRACTICAL_PATH = ROOT / "data" / "practical_meanings.json"
-QUESTION_TABLE = os.environ.get("GITALINGO_QUESTION_TABLE", "questions")
-if QUESTION_TABLE not in {"questions", "curated_questions_v2"}:
-    raise ValueError("GITALINGO_QUESTION_TABLE must be 'questions' or 'curated_questions_v2'")
+QUESTION_TABLE = os.environ.get("GITALINGO_QUESTION_TABLE", "situation_questions")
+if QUESTION_TABLE not in {"questions", "curated_questions_v2", "situation_questions"}:
+    raise ValueError("Unknown GITALINGO_QUESTION_TABLE")
 NOW = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
@@ -438,6 +438,14 @@ def main():
             "verseTranslations": sum(len(verse["translations"]) for verse in records["verses"]),
         },
     }
+    if QUESTION_TABLE == "situation_questions":
+        from situation_bank import BANK, apply_seed, compile_bank, thematic_course
+        bank = compile_bank(records)
+        apply_seed(result["records"], bank)
+        result["records"]["scriptures"][0]["description"] = "Study the Bhagavad Gita through everyday situations and public events."
+        result["counts"] = {k: len(v) for k, v in result["records"].items()}
+        result["active_question_bank"] = BANK
+        result["thematic_curriculum"] = thematic_course(bank)
     OUT_PATH.parent.mkdir(exist_ok=True)
     OUT_PATH.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Wrote Prisma content seed: {OUT_PATH}")

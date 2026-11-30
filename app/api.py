@@ -15,11 +15,11 @@ from pydantic import BaseModel
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB_PATH = os.path.join(BASE_DIR, "database", "gita_duolingo.db")
-QUESTION_TABLE = os.environ.get("GITALINGO_QUESTION_TABLE", "questions")
-if QUESTION_TABLE not in {"questions", "curated_questions_v2"}:
-    raise ValueError("GITALINGO_QUESTION_TABLE must be 'questions' or 'curated_questions_v2'")
+QUESTION_TABLE = os.environ.get("GITALINGO_QUESTION_TABLE", "situation_questions")
+if QUESTION_TABLE not in {"questions", "curated_questions_v2", "situation_questions"}:
+    raise ValueError("Unknown GITALINGO_QUESTION_TABLE")
 WEB_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web")
-CURRICULUM_PATH = os.path.join(BASE_DIR, "data", "curriculum.json")
+CURRICULUM_PATH = os.path.join(BASE_DIR, "exports" if QUESTION_TABLE == "situation_questions" else "data", "curriculum.json")
 os.makedirs(WEB_DIR, exist_ok=True)
 
 with open(CURRICULUM_PATH, "r", encoding="utf-8") as curriculum_file:
@@ -120,6 +120,10 @@ def get_verse(verse_key: str):
 def get_verse_quiz(verse_key: str, level: Optional[int] = None):
     conn = get_db()
     query = f"SELECT * FROM {QUESTION_TABLE} WHERE verse_key = ?"
+    if QUESTION_TABLE == "situation_questions":
+        query = ("SELECT q.*, d.metadata_json FROM situation_questions q "
+                 "JOIN situation_question_details d ON d.question_id=q.id "
+                 "JOIN situation_question_verses v ON v.question_id=q.id WHERE v.verse_key=?")
     params = [verse_key]
     if level is not None:
         query += " AND lesson_level = ?"
@@ -132,6 +136,8 @@ def get_verse_quiz(verse_key: str, level: Optional[int] = None):
     results = []
     for r in rows:
         d = dict(r)
+        if "metadata_json" in d:
+            d.update(json.loads(d.pop("metadata_json")))
         d["options"] = json.loads(d["options_json"])
         d["correct_answer"] = json.loads(d["correct_answer_json"])
         del d["options_json"]
@@ -152,6 +158,13 @@ class QuizAnswerSubmission(BaseModel):
 def validate_answer(sub: QuizAnswerSubmission):
     conn = get_db()
     q = conn.execute(f"SELECT * FROM {QUESTION_TABLE} WHERE id = ?", (sub.question_id,)).fetchone()
+    choice_feedback = None
+    if q and QUESTION_TABLE == "situation_questions":
+        details = conn.execute("SELECT metadata_json FROM situation_question_details WHERE question_id=?",
+                               (sub.question_id,)).fetchone()
+        selected = str(sub.user_answer).strip().casefold()
+        feedback = json.loads(details["metadata_json"])["option_explanations"]
+        choice_feedback = next((v for k, v in feedback.items() if k.strip().casefold() == selected), None)
     conn.close()
     if not q:
         raise HTTPException(status_code=404, detail="Question not found")
@@ -171,6 +184,7 @@ def validate_answer(sub: QuizAnswerSubmission):
         "is_correct": is_correct,
         "correct_answer": correct,
         "explanation": q["explanation"],
+        **({"choice_explanation": choice_feedback} if choice_feedback else {}),
         "xp_earned": q["xp_points"] if is_correct else 0
     }
 

@@ -7,17 +7,18 @@ This document describes the data model and the supported ways to load it into a 
 - Course: `bhagavad-gita-foundations`
 - Chapters: 18
 - Verse records: 701 (the source numbering includes BG 13.1; editions that omit this verse commonly report 700)
-- Verse-level quiz questions: 9,119
+- Active questions: 774 across 129 lesson quizzes, each with six four-choice questions.
 - Vocabulary records: 12,637 (44 empty/numeric fragments removed)
 - Per-verse lesson paths: 2,804
-- Thematic curriculum: 10 ordered sections, with questions independent of the verse-level quiz bank
+- Thematic curriculum: 10 ordered sections select questions from the active bank by passage.
 - All verse records have `meaning_en`; meanings are generated learning explanations of 50–60 words. `translation_en` is the underlying English translation and must not be confused with this contextual meaning.
 
 ## Files to consume
 
 | File | Use |
 |---|---|
-| `data/curriculum.json` | Recommended import for the themed Duolingo-style course: sections, objectives, references, and section questions. |
+| `exports/curriculum.json` | Themed sections, objectives, passages, and their current questions. |
+| `exports/situation_question_bank_review.csv` | Review all scenarios, primary sources, passages, answers, explanations and individual option feedback. |
 | `exports/verses.json` | Verse records with identifiers, Sanskrit, transliteration, translation, meaning, speaker, and attribution. |
 | `exports/questions.json` | Flat verse-linked question bank. |
 | `exports/gita_duolingo_bundle.json` | Offline-friendly object keyed by `verse_key`, each with a verse and its questions. |
@@ -26,7 +27,15 @@ This document describes the data model and the supported ways to load it into a 
 | `database/gita_duolingo.db` | SQLite database. |
 | `exports/structure_metadata.json` | Counts and per-chapter structural summary for analysis. |
 
-The curriculum and verse-level quiz bank are two different learning experiences. Use `data/curriculum.json` for thematic sections such as “Arjuna's Grief” and “The Eternal Soul.” Use the verse bundle when the app teaches one shloka at a time.
+Use the curriculum export for thematic sections and the verse bundle for passage lookup. Deduplicate by `question_key` when combining passages. A question can teach several verses within one lesson.
+
+## Active situation course
+
+The default SQLite table is `situation_questions`. Its columns match the legacy question tables. Join `situation_question_verses` on `question_id` for every referenced verse. The primary `verse_key` is an anchor. Join `situation_question_details` for the lesson ID and JSON metadata including the case, original English paraphrase, source and per-choice feedback. Difficulty is provisional.
+
+In Atlas, load `quiz_questions` by `quiz_id` ordered by `order`, then `quiz_options` by `question_id`. Show the complete question text (case, passage and prompt). Use the question explanation for the overall reasoning and the selected option's explanation for targeted feedback. The optional `verse_keys` array contains all supporting verse keys. The optional `source` object names the public reference and records its URL, date when known, and supported facts. Hypotheticals built around real events are introduced in the question.
+
+To rebuild from `data/situation_lessons/` and the approved pilot, run `python scripts/situation_bank.py` followed by `python scripts/export_db.py`. To publish just the quizzes, supply `MONGODB_URI` privately and run `python scripts/publish_situation_mongo.py`. The publisher checks lesson and verse ownership, verifies staging, preserves both previous collections under versioned archive names and verifies the live questions and options. The standard full-seed uploader rebuilds other collections too.
 
 ## Source SQLite relational model
 
@@ -106,7 +115,7 @@ Verse-linked quiz items. `lesson_level` gives the learning stage; `question_orde
 
 ### Interchangeable legacy and current banks
 
-`questions` is the legacy bank. `curated_questions_v2` is the selectable current
+`questions` is the legacy bank. `curated_questions_v2` is the earlier curated
 bank. Both tables use the same ordered columns and SQLite types, including the
 original app fields above; the v2 metadata columns are additive. Legacy records
 receive `legacy` review-state defaults and can leave editorial fields null. The
@@ -141,8 +150,8 @@ shape are the same. Legacy renderers should retain their fallback handling for
 the newer types `meaning`, `context`, `inference`, `application`, and
 `vocabulary`.
 
-The API and both export scripts use `questions` by default. To switch the
-application or export process to the current bank, set the allowlisted
+The API and both export scripts use `situation_questions` by default. To switch the
+application or export process to the earlier curated bank, set the allowlisted
 environment variable before starting it:
 
 ```powershell
@@ -217,7 +226,7 @@ Scripture 1 ── * Chapter 1 ── * Module 1 ── * Lesson 1 ── * Vers
 Lesson 1 ── 0..1 Quiz 1 ── * QuizQuestion 1 ── * QuizOption
 ```
 
-The 10 thematic sections become modules under their first listed chapter. Verses in overlapping theme ranges are assigned to the first section; the unassigned verses go into chapter core lessons. Lessons contain no more than six verses and remain chapter-homogeneous to satisfy the model's unique `(lessonId, verseNumber)` constraint. Sections requiring more than eight lessons are split across additional modules. Verse-level questions stay with the lesson that owns their verse; source question types, lesson levels, prompts, hints, choices, and correct answers are mapped to dedicated `QuizQuestion` fields. Fill-in questions provide four Sanskrit choices. Thematic questions are included in the first lesson quiz for each section. All 701 verses, 12,637 vocabulary rows, 9,119 verse questions, and 30 section questions are included.
+The 10 thematic sections inform the module structure. Verses in overlapping ranges are assigned to the first section, and other verses go into chapter lessons. Each lesson owns at most six verses within one chapter. Every active quiz has six situation questions and every question has four English choices. The 701 verses and 12,637 vocabulary rows remain available alongside the quiz bank.
 
 Translations are embedded in the Verse `translations` array: English `translation_en` is `CONTEMPORARY`; `meaning_en` is `PRACTICAL`; Hindi verse translations are `CONTEMPORARY`. These items have no IDs or verse foreign keys because they are embedded values. Word glosses map to `VerseWord`; the `sanskrit` field is Devanagari, `transliteration` is Roman Sanskrit, and `meaning` is the English gloss. `grammaticalInfo` is populated with a broad part-of-speech label on the existing word record, with no additional grammar reference ID. Quiz source details map to the dedicated `QuizQuestion` fields (`sourceQuestionId`, `verseKey`, `questionType`, `lessonLevel`, `instruction`, `sourceQuestionOrder`, `difficulty`, `promptSanskrit`, `hint`, `answerOptions`, `matchingLeft`, `matchingRight`, and `correctAnswer`); `QuizOption` records hold display options and correctness flags. Fill-in questions have four distinct Sanskrit choices; distractors are selected to resemble the target's form. Other multiple-choice distractors use similar word classes or nearby verse translations and options are shuffled. The seed does not add an undeclared `metadata` field to quiz-question documents. Original thematic question references and full section payload remain available in the `thematic_curriculum` sidecar. Chapter names/summaries are preserved through English, Hindi, and Sanskrit `ChapterTranslation` rows where present.
 

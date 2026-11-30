@@ -7,12 +7,13 @@ and backend databases (PostgreSQL, Supabase, Firebase).
 import os
 import json
 import sqlite3
+from collections import defaultdict
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB_PATH = os.path.join(BASE_DIR, "database", "gita_duolingo.db")
-QUESTION_TABLE = os.environ.get("GITALINGO_QUESTION_TABLE", "questions")
-if QUESTION_TABLE not in {"questions", "curated_questions_v2"}:
-    raise ValueError("GITALINGO_QUESTION_TABLE must be 'questions' or 'curated_questions_v2'")
+QUESTION_TABLE = os.environ.get("GITALINGO_QUESTION_TABLE", "situation_questions")
+if QUESTION_TABLE not in {"questions", "curated_questions_v2", "situation_questions"}:
+    raise ValueError("Unknown GITALINGO_QUESTION_TABLE")
 EXPORTS_DIR = os.path.join(BASE_DIR, "exports")
 os.makedirs(EXPORTS_DIR, exist_ok=True)
 
@@ -24,9 +25,15 @@ def export_all():
     # 0. Thematic course for applications that organize lessons by concept.
     curriculum_source = os.path.join(BASE_DIR, "data", "curriculum.json")
     curriculum_export = os.path.join(EXPORTS_DIR, "curriculum.json")
-    with open(curriculum_source, "r", encoding="utf-8") as source, \
-            open(curriculum_export, "w", encoding="utf-8") as target:
-        json.dump(json.load(source), target, ensure_ascii=False, indent=2)
+    if QUESTION_TABLE == "situation_questions":
+        from situation_bank import compile_bank, thematic_course
+        with open(os.path.join(EXPORTS_DIR, "prisma_seed_content.json"), encoding="utf-8") as seed:
+            curriculum = thematic_course(compile_bank(json.load(seed)["records"]))
+    else:
+        with open(curriculum_source, encoding="utf-8") as source:
+            curriculum = json.load(source)
+    with open(curriculum_export, "w", encoding="utf-8") as target:
+        json.dump(curriculum, target, ensure_ascii=False, indent=2)
     print(f"[JSON] Exported thematic curriculum: {curriculum_export}")
 
     # 1. SQL Dump
@@ -53,12 +60,20 @@ def export_all():
     # 4. Questions JSON
     questions_raw = [dict(r) for r in c.execute(f"SELECT * FROM {QUESTION_TABLE} ORDER BY chapter_number, verse_number, lesson_level, question_order").fetchall()]
     questions = []
+    details = {}
+    if QUESTION_TABLE == "situation_questions":
+        details = {key: json.loads(value) for key, value in c.execute(
+            "SELECT question_id, metadata_json FROM situation_question_details")}
+    by_verse = defaultdict(list)
     for q in questions_raw:
         q_clean = dict(q)
         q_clean["options"] = json.loads(q["options_json"])
         q_clean["correct_answer"] = json.loads(q["correct_answer_json"])
         del q_clean["options_json"]
         del q_clean["correct_answer_json"]
+        q_clean.update(details.get(q["id"], {}))
+        for key in q_clean.get("verse_keys", [q_clean["verse_key"]]):
+            by_verse[key].append(q_clean)
         questions.append(q_clean)
 
     with open(os.path.join(EXPORTS_DIR, "questions.json"), "w", encoding="utf-8") as f:
@@ -68,7 +83,7 @@ def export_all():
     bundle = {}
     for v in verses:
         v_key = v["verse_key"]
-        v_questions = [q for q in questions if q["verse_key"] == v_key]
+        v_questions = by_verse[v_key]
         bundle[v_key] = {
             "verse": v,
             "questions_count": len(v_questions),

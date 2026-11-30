@@ -1,10 +1,12 @@
 # 🕉️ GitaLingo: Duolingo-style Bhagavad Gita Quiz Engine & Database
 
-A production-grade, pedagogically structured quiz database and learning engine designed to power a Duolingo-like interactive experience for the Bhagavad Gita.
+Learn the meaning of the Bhagavad Gita through everyday decisions, history, film, sport, science and public events. The current course has 774 four-choice questions across all 129 lessons and 701 verses. Each question includes an English passage, an explanation and feedback for each choice.
+
+Review the [full question bank](exports/situation_question_bank_review.csv), [source and database contract](docs/DEVELOPER_SCHEMA.md) or [pilot read-through](exports/situation_pilot_readthrough.md). The application seed and Atlas use the existing chapter → module → lesson → verse hierarchy.
 
 ---
 
-## 🌟 Why This Architecture?
+## Legacy language-learning bank
 
 The database and generated exports cover all 18 chapters and 701 verse entries. This corpus follows the Vedic Scriptures API's numbering, which includes BG 13.1; some editions omit that opening question in Chapter 13 and therefore count 700 verses. New English verse translations are attributed to Swami Sivananda in the verse records. The public source API is intended for non-monetized apps; check the source terms before using the data in a commercial product.
 
